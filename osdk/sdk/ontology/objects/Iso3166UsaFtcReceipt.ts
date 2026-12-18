@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ProcurementScreening } from './ProcurementScreening.js';
+import type { Iso3166UsaFtcSchemeEntry } from './Iso3166UsaFtcSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,32 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace OperatorProfile {
+export namespace Iso3166UsaFtcReceipt {
   export type PropertyKeys =
-    | 'activeScreeningCount'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isComplianceVerified'
-    | 'iso3166CountryCode'
-    | 'operatorName'
-    | 'registrationDate'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly screenings: ProcurementScreening.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Iso3166UsaFtcSchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActiveScreeningCount'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly activeScreeningCount: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,12 +58,6 @@ export namespace OperatorProfile {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -74,27 +70,39 @@ export namespace OperatorProfile {
     /**
      *   property status: active
      *
-     *   display name: 'IsComplianceVerified'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isComplianceVerified: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Iso3166CountryCode'
+     *   display name: 'ReceiptId'
      */
-    readonly iso3166CountryCode: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'OperatorName'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly operatorName: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegistrationDate'
+     *   display name: 'RootCid'
      */
-    readonly registrationDate: $PropType['timestamp'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,38 +115,44 @@ export namespace OperatorProfile {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<OperatorProfile, OperatorProfile.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166UsaFtcReceipt, Iso3166UsaFtcReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof OperatorProfile.Props = keyof OperatorProfile.Props,
-  > = $Osdk.Instance<OperatorProfile, OPTIONS, K>;
+    K extends keyof Iso3166UsaFtcReceipt.Props = keyof Iso3166UsaFtcReceipt.Props,
+  > = $Osdk.Instance<Iso3166UsaFtcReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof OperatorProfile.Props = keyof OperatorProfile.Props,
+    K extends keyof Iso3166UsaFtcReceipt.Props = keyof Iso3166UsaFtcReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface OperatorProfile extends $ObjectTypeDefinition {
+export interface Iso3166UsaFtcReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'OperatorProfile';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Iso3166UsaFtcReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: OperatorProfile.ObjectSet;
-    props: OperatorProfile.Props;
-    linksType: OperatorProfile.Links;
-    strictProps: OperatorProfile.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'OperatorProfile';
-    description: 'An independent operator or business entity navigating FTC compliance for public procurement.';
-    displayName: 'Operator Profile';
+    objectSet: Iso3166UsaFtcReceipt.ObjectSet;
+    props: Iso3166UsaFtcReceipt.Props;
+    linksType: Iso3166UsaFtcReceipt.Links;
+    strictProps: Iso3166UsaFtcReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Iso3166UsaFtcReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISO3166-USA-FTC.';
+    displayName: 'ISO3166-USA-FTC Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,24 +160,24 @@ export interface OperatorProfile extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      screenings: $ObjectMetadata.Link<ProcurementScreening, true>;
+      schemeEntry: $ObjectMetadata.Link<Iso3166UsaFtcSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ActiveScreeningCount'
+       *   display name: 'CanonicalTargetId'
        */
-      activeScreeningCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,12 +193,6 @@ export interface OperatorProfile extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -197,27 +205,39 @@ export interface OperatorProfile extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsComplianceVerified'
+       *   display name: 'OntologyVerificationState'
        */
-      isComplianceVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Iso3166CountryCode'
+       *   display name: 'ReceiptId'
        */
-      iso3166CountryCode: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OperatorName'
+       *   display name: 'RepositoryAnchorId'
        */
-      operatorName: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegistrationDate'
+       *   display name: 'RootCid'
        */
-      registrationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,22 +250,28 @@ export interface OperatorProfile extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.OperatorProfile';
+    rid: 'ri.Iso3166UsaFtcReceipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const OperatorProfile = {
+export const Iso3166UsaFtcReceipt = {
   type: 'object',
-  apiName: 'OperatorProfile',
+  apiName: 'Iso3166UsaFtcReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.OperatorProfile',
+    rid: 'ri.Iso3166UsaFtcReceipt',
   },
-} satisfies OperatorProfile & { internalDoNotUseMetadata: { rid: string } } as OperatorProfile;
+} satisfies Iso3166UsaFtcReceipt & { internalDoNotUseMetadata: { rid: string } } as Iso3166UsaFtcReceipt;

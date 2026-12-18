@@ -1,5 +1,3 @@
-export { confirmOperatorCompliance } from './actions/confirmOperatorCompliance.js';
-export { initiateAntitrustScreening } from './actions/initiateAntitrustScreening.js';
-export { publishAdvertisingDisclosure } from './actions/publishAdvertisingDisclosure.js';
-export { sealAuditLedgerEntry } from './actions/sealAuditLedgerEntry.js';
-export { verifyCitationAgainstEcfr } from './actions/verifyCitationAgainstEcfr.js';
+export { confirmTaxonomyScheme } from './actions/confirmTaxonomyScheme.js';
+export { recordCrosswalkEdge } from './actions/recordCrosswalkEdge.js';
+export { registerConceptNode } from './actions/registerConceptNode.js';

@@ -1,22 +1,16 @@
-export {
-  confirmOperatorCompliance,
-  initiateAntitrustScreening,
-  publishAdvertisingDisclosure,
-  sealAuditLedgerEntry,
-  verifyCitationAgainstEcfr,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  AdvertisingDisclosure,
-  AuditLedgerEntry,
-  ComplianceObligation,
-  OperatorProfile,
-  ProcurementScreening,
-  RegulatoryCitation,
+  RepositoryAnchor,
+  Iso3166UsaFtcConceptNode,
+  Iso3166UsaFtcCrosswalkEdge,
+  Iso3166UsaFtcReceipt,
+  Iso3166UsaFtcSchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
